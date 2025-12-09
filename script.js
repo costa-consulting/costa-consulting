@@ -1,3 +1,6 @@
+// Configuration Constants
+const MESSAGE_DISPLAY_DURATION = 5000; // milliseconds
+
 // Mobile Menu Toggle
 document.addEventListener('DOMContentLoaded', () => {
     const menuToggle = document.getElementById('menuToggle');
@@ -33,7 +36,10 @@ document.addEventListener('DOMContentLoaded', () => {
 // Smooth Scrolling for Navigation Links
 document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelectorAll('.nav-link');
-    const navbarHeight = document.getElementById('navbar').offsetHeight;
+    const navbar = document.getElementById('navbar');
+    
+    // Function to get current navbar height
+    const getNavbarHeight = () => navbar.offsetHeight;
 
     navLinks.forEach(link => {
         link.addEventListener('click', (e) => {
@@ -43,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const targetSection = document.querySelector(targetId);
             
             if (targetSection) {
-                const targetPosition = targetSection.offsetTop - navbarHeight;
+                const targetPosition = targetSection.offsetTop - getNavbarHeight();
                 
                 window.scrollTo({
                     top: targetPosition,
@@ -61,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const contactSection = document.querySelector('#contact');
             if (contactSection) {
-                const targetPosition = contactSection.offsetTop - navbarHeight;
+                const targetPosition = contactSection.offsetTop - getNavbarHeight();
                 
                 window.scrollTo({
                     top: targetPosition,
@@ -192,21 +198,21 @@ document.addEventListener('DOMContentLoaded', () => {
             clearError(emailInput, document.getElementById('emailError'));
             clearError(messageInput, document.getElementById('messageError'));
 
-            // Hide success message after 5 seconds
+            // Hide success message after configured duration
             setTimeout(() => {
                 formMessage.style.display = 'none';
                 formMessage.className = 'form-message';
-            }, 5000);
+            }, MESSAGE_DISPLAY_DURATION);
         } else {
             // Show error message
             formMessage.textContent = 'Please correct the errors above and try again.';
             formMessage.className = 'form-message error';
 
-            // Hide error message after 5 seconds
+            // Hide error message after configured duration
             setTimeout(() => {
                 formMessage.style.display = 'none';
                 formMessage.className = 'form-message';
-            }, 5000);
+            }, MESSAGE_DISPLAY_DURATION);
         }
     });
 });
